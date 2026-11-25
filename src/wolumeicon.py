@@ -102,7 +102,7 @@ class PipewireInterface():
         for module, provides in self.MODULES:
             self.core.load_component(module, "module", None, provides, None, self.on_loaded)
 
-    def on_loaded(self, core, result, *_):
+    def on_loaded(self, core, result):
         """Handles the loading of a module.
 
         When a module is finished loading, it decreases the pending_loading
@@ -128,7 +128,7 @@ class PipewireInterface():
             self.plugins[name] = plugin
             plugin.activate(Wp.PluginFeatures.ENABLED, None, self.on_activated)
 
-    def on_activated(self, plugin, result, *_):
+    def on_activated(self, plugin, result):
         """Handles the activation of a plugin.
 
         As in on_loaded(), it uses a counter to track if all plugins
