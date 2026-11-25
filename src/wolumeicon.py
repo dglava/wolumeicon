@@ -195,6 +195,7 @@ class Wolumeicon:
     def __init__(self, mixer_application):
         """Creates the Pipewire interface and sets up UI elements."""
         self.mixer_application = mixer_application
+        self.first_run = True
 
         self.application = QtWidgets.QApplication([])
         self.create_tray_icon()
@@ -259,6 +260,10 @@ class Wolumeicon:
     def on_volume_changed(self, volume, muted):
         """Updates the tray icon and displays a volume notification."""
         self.update_tray_icon(volume, muted)
+        # don't show notifications after startup
+        if self.first_run:
+            self.first_run = False
+            return
         self.notifications.show_notification(volume, self.icon_name)
 
     def start_mixer(self):
