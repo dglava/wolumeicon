@@ -22,6 +22,7 @@ import subprocess
 import argparse
 import shutil
 import sys
+import signal
 import gi
 
 gi.require_version("Wp", "0.5")
@@ -194,6 +195,8 @@ class Wolumeicon:
 
     def __init__(self, mixer_application):
         """Creates the Pipewire interface and sets up UI elements."""
+        signal.signal(signal.SIGINT, self.signal_handler)
+
         self.mixer_application = mixer_application
         self.first_run = True
 
@@ -274,6 +277,13 @@ class Wolumeicon:
             message = ("Mixer application '{}' not found. Make sure it's "
                        "executable and found in your $PATH")
             print(message.format(self.mixer_application))
+
+    def signal_handler(self, signum, frame):
+        """Handles the SIGINT signal (CTRL+C) gracefully."""
+        # prevents additional SIGINTs from being handled
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        self.application.quit()
+        print()
 
 class Notification:
     """Simple Freedesktop desktop notification implementation via D-Bus."""
