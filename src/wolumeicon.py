@@ -86,7 +86,7 @@ class PipewireInterface():
         self.core.connect_after("connected", self.on_connected)
         self.core.connect()
 
-    def on_connected(self, *_):
+    def on_connected(self, obj):
         """Starts loading the modules once connected to Wireplumber."""
         self.load_modules()
 
