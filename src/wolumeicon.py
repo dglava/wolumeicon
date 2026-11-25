@@ -194,11 +194,12 @@ class Wolumeicon:
 
     def __init__(self, mixer_application):
         """Creates the Pipewire interface and sets up UI elements."""
-        self.application = QtWidgets.QApplication([])
         self.mixer_application = mixer_application
 
+        self.application = QtWidgets.QApplication([])
         self.create_tray_icon()
         self.create_context_menu()
+
         self.notifications = Notification()
 
         self.pipewire = PipewireInterface(self.on_volume_changed)
