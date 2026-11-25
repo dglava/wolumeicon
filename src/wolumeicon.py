@@ -197,8 +197,6 @@ class Wolumeicon:
         self.application = QtWidgets.QApplication([])
         self.mixer_application = mixer_application
 
-        # icon that gets displayed until actual PipeWire data is available
-        self.icon_name = "audio-volume-high"
         self.create_tray_icon()
         self.create_context_menu()
         self.notifications = Notification()
@@ -210,7 +208,8 @@ class Wolumeicon:
 
     def create_tray_icon(self):
         """Creates a tray icon and connects it to the tray_icon_clicked() method."""
-        icon = QtGui.QIcon.fromTheme(self.icon_name)
+        placeholder_icon_name = "audio-volume-high"
+        icon = QtGui.QIcon.fromTheme(placeholder_icon_name)
         self.tray_icon = QtWidgets.QSystemTrayIcon(icon)
         self.tray_icon.activated.connect(self.tray_icon_clicked)
         self.tray_icon.show()
