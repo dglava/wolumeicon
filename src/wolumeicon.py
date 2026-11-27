@@ -51,7 +51,6 @@ def get_options():
     args = parser.parse_args()
     return args
 
-
 class PipewireInterface():
     """Provides an interface to PipeWire via WirePlumber.
 
@@ -172,7 +171,7 @@ class PipewireInterface():
         """
         # when wolumeicon is started early, sometimes Wireplumber isn't
         # done setting everything up, so the sink_id isn't available yet
-        if not self.sink_id:
+        if not self.sink_id or self.sink_id == 0xFFFFFFFF:
             return
         volume_data = self.plugins["mixer-api"].emit("get-volume", self.sink_id)
 
