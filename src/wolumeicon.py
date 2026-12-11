@@ -138,14 +138,18 @@ class PipewireInterface():
         plugin.activate_finish(result)
         self.pending_activation -= 1
         if self.pending_activation == 0:
+            self.set_properties()
             self.connect_signals()
             self.update_sink_id()
             self.update_volume_and_muted()
 
-    def connect_signals(self):
-        """Connects the "changed" signals of the plugins to the handlers."""
+    def set_properties(self):
+        """Sets any desired properties of Wireplumber/Pipewire objects."""
         # the default volume scale is linear, this changes it to cubic
         self.plugins["mixer-api"].set_property("scale", 1)
+
+    def connect_signals(self):
+        """Connects the "changed" signals of the plugins to the handlers."""
         self.plugins["mixer-api"].connect("changed", self.on_mixer_api_changed)
         self.plugins["default-nodes-api"].connect("changed", self.on_default_nodes_api_changed)
 
